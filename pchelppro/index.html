@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dell Preparing Automatic Repair: Causes and Fixes</title>
+<meta name="description" content="Dell computer stuck on Preparing Automatic Repair? 6 causes and 10 fixes in order, from unplugging devices to reinstalling Windows.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65;color:#222;max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.7em;line-height:1.3}
+h2{font-size:1.25em;margin-top:1.6em}
+a{color:#0b5fff}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #ccc;padding:8px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Dell Preparing Automatic Repair: Causes and Fixes</h1>
+<p>A Dell computer that will not get past the "Preparing Automatic Repair" screen is stuck in a Windows startup loop, and the way out is to work through the causes in order rather than guessing. The full guide, with the 6 causes and the 10 fixes in order, is at <a href="https://pchelppro.co.uk/dell-computer-preparing-automatic-repair/">Dell Preparing Automatic Repair: Causes and Fixes</a>: the screen appears after a failed boot, it launches the Windows Recovery Environment, and the fixes run from unplugging peripherals to reinstalling Windows. This article works through the same ground in its own words: what the screen means, why Windows shows it, the six things that cause the loop, how to open the recovery tools, and the ten fixes in the order Dell Support lists them — so you can tell a quick fix from a failing drive before you lose any files.</p>
+<h2>What Does Preparing Automatic Repair Mean?</h2>
+<p>Preparing Automatic Repair is a Windows message that shows the Automatic Repair tool is loading after a startup failure. Microsoft Learn describes the Windows Recovery Environment (Windows RE) as a recovery environment that repairs common causes of unbootable Windows installations, and Automatic Repair is the WinRE tool that diagnoses and repairs those startup problems automatically. In plain terms, Windows tried to start, failed, and is now loading its own repair workshop instead of the desktop.</p>
+<p>Windows displays up to five messages during the repair cycle: Preparing Automatic Repair, Diagnosing your PC, Repairing disk errors, Automatic Repair couldn't repair your PC, and finally the blue "Choose an option" recovery screen. Seeing the first message is not a diagnosis by itself — it only means the repair tool has started. What matters is what happens next: whether the tool finishes and Windows boots, or whether the machine returns to the same screen again, which is the loop this article fixes.</p>
+<p>The guide covers Dell laptops, desktops, and all-in-one computers, including Inspiron, XPS, and Alienware models. The steps are the same across those models, because the screen comes from Windows, not from Dell — Dell's part of the story is the BIOS settings, the F12 boot menu, and the SupportAssist diagnostics that run before Windows loads.</p>
+
+<h2>Why Does a Dell Computer Show This Screen?</h2>
+<p>A Dell computer shows the screen because Windows detected two consecutive failed attempts to start. Microsoft Learn lists four situations that launch the Windows Recovery Environment automatically: two consecutive failed attempts to start Windows, two consecutive unexpected shutdowns within two minutes of boot completion, a Secure Boot error (except issues related to Bootmgr.efi), and a BitLocker error on touch-only devices.</p>
+<p>That trigger matters because it tells you the loop is a symptom, not the disease. Windows does not launch the recovery environment for fun; it does so because the normal startup path has failed twice in a row. The repair tool then tries to find the fault — and when it cannot fix it on its own, it hands you the blue recovery screen with the manual tools. Your job is to find which of the six causes below is behind the two failed starts.</p>
+
+<h2>The 6 Causes of the Repair Loop</h2>
+<p>Six causes trigger the Preparing Automatic Repair loop on Dell computers, and each one points at a different fix.</p>
+<table>
+<tr><th>Cause</th><th>What goes wrong</th><th>First fix to try</th></tr>
+<tr><td>Corrupted system files</td><td>Damaged registry data, drivers, or boot files stop Windows from loading</td><td>Startup Repair, then SFC and DISM</td></tr>
+<tr><td>Damaged boot data</td><td>A missing or corrupted Boot Configuration Data file or Boot Manager prevents startup</td><td>Rebuild BCD with bootrec</td></tr>
+<tr><td>Incorrect BIOS or UEFI settings</td><td>A storage mode that does not match Windows, such as AHCI versus RAID On, produces the INACCESSIBLE_BOOT_DEVICE error</td><td>Check BIOS settings</td></tr>
+<tr><td>Failing hardware</td><td>Defective hard drives, solid-state drives, or memory modules interrupt the boot process</td><td>Dell hardware diagnostics</td></tr>
+<tr><td>Faulty drivers and updates</td><td>Outdated drivers or BIOS versions cause boot problems; interrupted Windows updates damage system files</td><td>Safe Mode repair, System Restore</td></tr>
+<tr><td>Interfering external devices</td><td>Peripherals such as USB drives and printers disrupt startup</td><td>Unplug all peripherals</td></tr>
+</table>
+<p>Dell Support links the Inaccessible Boot Device error to driver issues and corrupted files, and links a missing or corrupted Boot Configuration Data file to the same family of startup failures. The order in the table is also the order of cheapness: unplugging a USB drive costs nothing, while a failed hard drive costs a replacement. That is why the fixes below start with the peripherals and end with a reinstall.</p>
+<h2>How Long Does Preparing Automatic Repair Take?</h2>
+<p>The duration varies, and disk repair can take over an hour. Windows shows a Repairing disk errors screen that warns about the hour-long wait, so a long pause on that screen is not by itself a sign that the machine is frozen. Let the first run finish before you intervene.</p>
+<p>The test for a loop is what happens after the process finishes: a restart that returns to Preparing Automatic Repair indicates a loop, and that is when you apply the fixes below. Do not force the machine off mid-repair on the first run — an interrupted disk repair can damage the very files the tool is trying to fix, and an interrupted Windows update is itself one of the six causes of the loop.</p>
+
+<h2>How Do You Open the Windows Recovery Environment?</h2>
+<p>Interrupt startup twice with the power button, then let Windows restart a third time. Dell Support and Microsoft both describe this method, and the steps are: hold the power button for about 10 seconds to turn off the computer; press the power button to turn on the computer; hold the power button to turn off the computer when the Windows logo appears; repeat the previous two steps once; turn on the computer a third time and let Windows restart fully; then select Advanced options on the Automatic Repair screen.</p>
+<p>Two other routes open the same recovery tools. A Windows installation USB drive, created on another computer, has a Repair your computer option. SupportAssist OS Recovery opens from the F12 boot menu on supported Dell models. All three routes lead to the same Troubleshoot and Advanced options menus, so use whichever one your machine allows — the power-button method needs no second computer, which is why it comes first.</p>
+
+<h2>The 10 Fixes, in Order</h2>
+<p>Work through the ten fixes in order, from the least invasive to the most invasive. The first five follow the order in the Dell Support guide "Computer Cannot Boot into Windows". Move to the next fix when the loop continues.</p>
+
+<h3>Fix 1: Disconnect External Devices</h3>
+<p>Unplug every peripheral and restart the computer, because external devices can interfere with startup. Hold the power button until the computer shuts down, unplug USB drives, printers, and other peripherals, then press the power button to restart. This is the fastest fix of all, and it is first for that reason — a printer or a USB drive that the BIOS tries to boot from can hold up the whole startup.</p>
+
+<h3>Fix 2: Perform a Hard Reset</h3>
+<p>A hard reset drains residual electricity that can block startup on a Dell computer. Hold the power button until the computer shuts down, unplug the power cable and remove the battery if the laptop has a removable battery, hold the power button for 15 to 20 seconds, reconnect the power cable and the battery, then press the power button to start the computer. On laptops with a sealed battery, skip the battery removal and hold the power button with the cable unplugged.</p>
+<h3>Fix 3: Verify BIOS or UEFI Settings</h3>
+<p>Confirm that the BIOS detects the storage drive and lists the drive as the first boot device. Restart the computer and press F2 repeatedly to open BIOS or UEFI setup, check the Storage or System Information page for the detected drive, check Boot Sequence for the drive in the first position, select Load Defaults or Restore Settings to reset the BIOS to default values, then save the changes and exit.</p>
+<p>Dell Support lists UEFI for Boot Mode and AHCI for SATA Operation as the matching settings for the No Boot Device Found error. Switch SATA Operation between AHCI and RAID On for the INACCESSIBLE_BOOT_DEVICE error. A drive missing from the BIOS points to a loose connection or a failed drive — Dell Support advises reseating the drive and contacting Dell Technical Support if the BIOS still shows no drive.</p>
+
+<h3>Fix 4: Run Dell Hardware Diagnostics</h3>
+<p>SupportAssist Pre-Boot System Assessment tests the drive and other components from the F12 boot menu; older Dell computers call the tool ePSA. Restart the computer, press F12 repeatedly to open the boot menu, select Diagnostics and press Enter, then follow the on-screen instructions. Record the error code, validation code, and Service Tag if the test fails. A passed test indicates a working hard drive, according to Dell Support — which means the fault is in the software, not the drive, and the next fixes are the right ones.</p>
+
+<h3>Fix 5: Run Startup Repair</h3>
+<p>Open WinRE, then select Troubleshoot, Advanced options, and Startup Repair. Dell Support states that Startup Repair fixes common problems that stop Windows from starting. Open WinRE with the power-button method above, select Troubleshoot, then Advanced options, then Startup Repair, enter the BitLocker recovery key when Windows asks, and follow the on-screen instructions. If Startup Repair reports that it could not repair the PC, move on — that message means the tool tried and failed, and the manual fixes below take over.</p>
+<h3>Fix 6: Rebuild Boot Configuration Data With Command Prompt</h3>
+<p>Run the bootrec tool in the WinRE Command Prompt to rebuild damaged Boot Configuration Data. Open WinRE and select Troubleshoot, then Advanced options, then Command Prompt. Run bootrec /scanos to list the detected Windows installations, then bootrec /rebuildbcd to rebuild the boot configuration, then chkdsk C: /f /r to repair disk errors. Type exit and restart the computer. One warning from the guide: drive letters in WinRE can differ from the letters in Windows, so confirm the Windows drive letter before running chkdsk, or you may scan the wrong drive.</p>
+
+<h3>Fix 7: Repair System Files in Safe Mode</h3>
+<p>Start Safe Mode with Networking, then run SFC and DISM to repair corrupted system files. Open WinRE and select Troubleshoot, then Advanced options, then Startup Settings, then Restart. Press 5 or F5 to start Safe Mode with Networking, open Command Prompt as administrator, run sfc /scannow, then run DISM /Online /Cleanup-Image /RestoreHealth, then restart the computer. DISM takes 10 to 30 minutes and requires an internet connection, according to Dell Support — that is why this fix starts Safe Mode with Networking rather than plain Safe Mode.</p>
+
+<h3>Fix 8: Use System Restore</h3>
+<p>System Restore returns Windows to a restore point created before the loop began, and Dell Support lists it as a fix for boot loops. Open WinRE and select Troubleshoot, then Advanced options, then System Restore. Enter the BitLocker recovery key when prompted, select a restore point dated before the first loop, confirm the restore, and wait for the restart. System Restore works only when a restore point exists — if the list is empty, skip to the next fix, because there is nothing to restore to.</p>
+<h3>Fix 9: Repair Windows With SupportAssist OS Recovery</h3>
+<p>Press F12, select SupportAssist OS Recovery, and run Repair on the Repair Software tile. Restart the computer, press F12 repeatedly to open the boot menu, select SupportAssist OS Recovery and press Enter, select Repair on the Repair Software tile, enter the BitLocker recovery key when prompted, and select Start Repair.</p>
+<p>The Dell Support article "Repair and Restore your Computer Using SupportAssist OS Recovery" sets three limits on the tool: availability on certain Dell models with factory-installed Windows 10 or Windows 11, no support for Dell computers with Qualcomm processors, and deletion of the recovery environment after manual drive formatting. If your model is not covered, the next fix is the route instead.</p>
+
+<h3>Fix 10: Reset or Reinstall Windows</h3>
+<p>Restore or reinstall Windows with SupportAssist OS Recovery or the Dell OS Recovery Image, when the nine earlier fixes fail. Back up personal files with the backup tool in SupportAssist OS Recovery first. Press F12 and select SupportAssist OS Recovery, select Restore System, choose Local Restore or Cloud Restore, and follow the on-screen instructions to finish. Dell Support recommends SupportAssist OS Recovery on supported computers, as stated in "Factory Reset, Restore, or Reinstall Microsoft Windows on a Dell computer". Other models use the Dell OS Recovery Image, and a Windows installation USB drive, created with the Media Creation Tool on another computer, is a third reinstall route.</p>
+
+<h2>How Do the 4 Dell Recovery Options Compare?</h2>
+<p>Startup Repair, System Restore, and SupportAssist OS Recovery Repair keep personal files, while Restore System removes them. The table below compares the four recovery options by access path, repair target, and effect on personal files.</p>
+<table>
+<tr><th>Recovery option</th><th>Access path</th><th>Repair target</th><th>Effect on personal files</th></tr>
+<tr><td>Startup Repair</td><td>WinRE, then Troubleshoot, then Advanced options, then Startup Repair</td><td>Corrupted boot records and startup files</td><td>Keeps files</td></tr>
+<tr><td>System Restore</td><td>WinRE, then Troubleshoot, then Advanced options, then System Restore</td><td>System files and settings changed after a restore point</td><td>Keeps personal files</td></tr>
+<tr><td>SupportAssist OS Recovery Repair</td><td>F12 boot menu, then SupportAssist OS Recovery, then Repair</td><td>Boot files and Windows startup problems</td><td>Keeps user files</td></tr>
+<tr><td>Restore System</td><td>F12 boot menu, then SupportAssist OS Recovery, then Restore System</td><td>Entire Windows installation</td><td>Removes files, unless backed up first</td></tr>
+</table>
+<p>The practical reading of the table is simple: try the three options that keep files before you touch the one that removes them, and back up before the last one even if you think you have nothing to lose. A reset that wipes the drive is only a good idea when the backup is already done.</p>
+<h2>Protect Files and BitLocker Access During Repair</h2>
+<p>Locate the BitLocker recovery key before any repair, because WinRE asks for the key on encrypted drives. Dell Support lists four places to find the key: a Microsoft account, under Devices at the recovery key page; a printed copy from the BitLocker setup; a USB flash drive that stores the key; and Active Directory or Azure Active Directory (Microsoft Entra ID), for devices managed by an organization.</p>
+<p>Dell does not store or have access to BitLocker recovery keys. Without the key, a reset can result in data loss, according to Dell Support. Back up files before a reset or reinstall, because both options remove personal files. This is the step people skip when they are in a hurry, and it is the step that turns a repairable loop into a lost-documents story — find the key first, then repair.</p>
+
+<h2>A Different Restart Fault: The Bugcheck Reboot</h2>
+<p>Not every restart loop is the Preparing Automatic Repair loop. A computer that boots into Windows and then restarts on its own, showing that it has rebooted from a bugcheck, is a different fault with different causes — driver crashes, faulty memory, and overheating rather than damaged boot data. The guide at <a href="https://pchelppro.co.uk/the-computer-has-rebooted-from-a-bugcheck/">https://pchelppro.co.uk/the-computer-has-rebooted-from-a-bugcheck/</a> covers that fault in full, with its own 6 causes and 10 fixes. The distinction matters: if Windows loads and then crashes, the boot fixes above will not help, because the boot itself is working — the fault happens after it.</p>
+
+<h2>When Does a Dell Computer Need Professional Repair?</h2>
+<p>A Dell computer needs professional repair when hardware diagnostics fail or the BIOS does not detect the drive. Dell Support offers repair options through Dell Technical Support, based on warranty status. Signs of hardware failure include a failed SupportAssist diagnostic test with an error code, a storage drive missing from the BIOS after reseating, and a loop that continues after all ten fixes.</p>
+<p>Record the error code, validation code, and Service Tag before contacting Dell Technical Support. Those three items are what the support agent asks for first, and having them ready turns a long diagnostic call into a short one. A loop that survives all ten fixes is almost always hardware — usually the drive — and no further software fix will change that.</p>
+
+<h2>How Can You Prevent Preparing Automatic Repair?</h2>
+<p>Keep drivers, BIOS, and Windows updated to prevent startup failures. Dell Support states that outdated drivers or BIOS versions can cause boot problems. Four actions reduce the chance of a Dell computer preparing automatic repair again: update drivers and BIOS by opening SupportAssist, selecting Update software on the Home tab, and selecting Start; install Windows updates by opening Settings, then Windows Update, and selecting Check for updates; run DISM with DISM /Online /Cleanup-Image /RestoreHealth from an administrator Command Prompt to repair corrupt system files; and store the BitLocker key by saving the recovery key in a safe place outside the computer.</p>
+<p>The theme of all four actions is the same: the loop is usually the end of a slow decline — an update interrupted, a driver left years out of date, a disk error left unrepaired — rather than a sudden event. The fixes above repair the loop; the four habits above stop the next one.</p>
+
+<h2>Common Questions</h2>
+<p><strong>Is Preparing Automatic Repair a sign of hard drive failure?</strong> Drive failure is one possible cause, so run Dell hardware diagnostics from the F12 menu to check the drive. <strong>Does Preparing Automatic Repair delete files?</strong> Automatic Repair and Startup Repair keep personal files, while Restore System removes files unless a backup exists. <strong>What does "Automatic Repair couldn't repair your PC" mean on a Dell?</strong> Windows attempted the repair and failed, according to Dell Support. <strong>How do you stop the Automatic Repair loop on a Dell?</strong> Work through the ten fixes in order, starting with unplugging peripherals and a hard reset, then BIOS checks, diagnostics, Startup Repair, and the command-line repairs. <strong>How long should you wait before forcing a shutdown?</strong> Let the first repair run finish — disk repair can take over an hour — and only treat it as a loop when a restart returns to the same screen. <strong>Do you need the BitLocker key to repair?</strong> Yes, on encrypted drives WinRE asks for the key, so find it in your Microsoft account, on a printed copy, or on a USB drive before you start. <strong>When is it a hardware problem?</strong> When diagnostics fail, the BIOS shows no drive after reseating, or the loop survives all ten fixes — that is the point to contact Dell Technical Support with the error code, validation code, and Service Tag.</p>
+
+<p>More from PC Help Pro: our computer guides on Statically and Northflank.</p>
+</body>
+</html>
